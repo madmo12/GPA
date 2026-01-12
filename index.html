@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة المعدل التراكمي GPA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>حاسبة المعدل التراكمي GPA</h1>
+            <p class="subtitle">احسب معدلك بسهولة وسرعة</p>
+        </header>
+
+        <!-- GPA System Selection -->
+        <section class="gpa-system-section">
+            <h2>اختر نظام المعدل</h2>
+            <div class="system-buttons">
+                <button class="system-btn active" data-system="4.0">نظام 4.0</button>
+                <button class="system-btn" data-system="5.0">نظام 5.0</button>
+                <button class="system-btn" data-system="percentage">نظام النسبة المئوية</button>
+            </div>
+        </section>
+
+        <!-- GPA Explanation Section -->
+        <section class="explanation-section">
+            <h2>معلومات عن GPA</h2>
+            <div class="explanation-content">
+                <div class="info-box">
+                    <h3>يعني إيه GPA؟</h3>
+                    <p>GPA هو اختصار لـ Grade Point Average، يعني المعدل التراكمي. هو رقم بيوضح أداءك الأكاديمي بشكل عام.</p>
+                </div>
+                <div class="info-box">
+                    <h3>الفرق بين GPA الترم و GPA التراكمي</h3>
+                    <p><strong>GPA الترم:</strong> هو معدل المواد اللي درستها في ترم واحد بس.</p>
+                    <p><strong>GPA التراكمي:</strong> هو معدل كل المواد اللي درستها من بداية دراستك لحد دلوقتي.</p>
+                </div>
+                <div class="info-box">
+                    <h3>الفكرة العامة للحساب</h3>
+                    <p>بنضرب كل تقدير في عدد ساعات المادة، ثم نجمع كل ده، ونقسمه على مجموع الساعات الكلي.</p>
+                </div>
+                <div class="formula-box">
+                    <h3>الصيغة الرياضية:</h3>
+                    <p class="formula">GPA = مجموع (قيمة التقدير × عدد الساعات) ÷ مجموع الساعات</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Semester GPA Calculator -->
+        <section class="semester-section">
+            <h2>حاسبة GPA الترم</h2>
+            <div id="courses-container">
+                <!-- Courses will be added here dynamically -->
+            </div>
+            <button class="btn btn-primary" id="add-course-btn">إضافة مادة</button>
+            <button class="btn btn-secondary" id="calculate-semester-btn">احسب GPA الترم</button>
+            <button class="btn btn-reset" id="reset-semester-btn">مسح كل المواد</button>
+            
+            <div id="semester-results" class="results-box hidden">
+                <h3>نتائج الترم</h3>
+                <p><strong>مجموع الساعات:</strong> <span id="total-hours">0</span></p>
+                <p><strong>GPA الترم:</strong> <span id="semester-gpa">0.00</span></p>
+            </div>
+        </section>
+
+        <!-- Cumulative GPA Calculator -->
+        <section class="cumulative-section">
+            <h2>حاسبة GPA التراكمي</h2>
+            <div class="input-group">
+                <label for="previous-gpa">GPA التراكمي السابق:</label>
+                <input type="number" id="previous-gpa" step="0.01" min="0" max="5" placeholder="مثال: 3.5">
+            </div>
+            <div class="input-group">
+                <label for="previous-hours">عدد الساعات السابقة:</label>
+                <input type="number" id="previous-hours" step="1" min="0" placeholder="مثال: 60">
+            </div>
+            <button class="btn btn-primary" id="calculate-cumulative-btn">احسب GPA التراكمي الجديد</button>
+            
+            <div id="cumulative-results" class="results-box hidden">
+                <h3>النتيجة</h3>
+                <p><strong>GPA التراكمي الجديد:</strong> <span id="cumulative-gpa">0.00</span></p>
+            </div>
+        </section>
+
+        <!-- Theme Toggle -->
+        <div class="theme-toggle">
+            <button class="btn btn-theme" id="theme-btn">🌙 الوضع الليلي</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
